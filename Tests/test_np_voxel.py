@@ -43,7 +43,7 @@ class TestNpVoxel(unittest.TestCase):
         ]
 
         # Expected result for a slice in the middle of the cube
-        self.expected_res = np.full((10, 10), 102, dtype=np.short)
+        self.expected_res = np.full((11, 11), 102, dtype=np.short)
         self.expected_res[0, :] = 100
         self.expected_res[-1, :] = 100
         self.expected_res[:, 0] = 100

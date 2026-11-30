@@ -93,9 +93,9 @@ namespace ScalarFieldBuilders
     // Center the complete voxel grid on the requested bounding box.
     // zeroCellCenter is the center of voxel (0, 0, 0).
     computedVolumeInfo.zeroCellCenter = computedVolumeInfo.mainVolumeCenter
-										- dvec3((cellCount.x / 2.0) * minResolution,
-												(cellCount.y / 2.0) * minResolution,
-												(cellCount.z / 2.0) * minResolution);
+										- dvec3((cellCount.x / 2) * minResolution,
+												(cellCount.y / 2) * minResolution,
+												(cellCount.z / 2) * minResolution);
 
     computedVolumeInfo.maximal_marker_index = 0;
 }

@@ -43,8 +43,13 @@ def test_grid_origin_alignment_and_coord_lookup(
     shape = voxelizer.get_domain_shape()
     nx, ny, nz = shape.x, shape.y, shape.z
 
-    # First voxel center corresponds to the lower padded bounding-box limit.
-    expected_first_center = tuple(value - 2.0 * resolution for value in box_min)
+    # First voxel center is half a voxel inside the lower padded grid boundary.
+    padded_min = tuple(value - 2.0 * resolution for value in box_min)
+    padded_max = tuple(value + 2.0 * resolution for value in box_max)
+
+    expected_first_center = tuple((padded_min[i] + padded_max[i]) / 2.0 -
+                                  (shape[i] // 2) * resolution
+                                  for i in range(3))
 
     c_first = voxelizer.get_center_cell_coordinates(fv.ivec3(0, 0, 0))
 
